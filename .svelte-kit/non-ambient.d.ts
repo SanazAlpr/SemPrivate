@@ -38,6 +38,6 @@ declare module "$app/types" {
 		};
 		Pathname(): "/";
 		ResolvedPathname(): `${"" | `/${string}`}${ReturnType<AppTypes['Pathname']>}`;
-		Asset(): "/semantics-2027-logo.svg" | string & {};
+		Asset(): "/images/hero/city.webp" | "/images/hero/sky.webp" | "/images/hero/towers/asinelli.webp" | "/images/hero/towers/garisenda.webp" | "/semantics-2027-hero-assets/static/images/hero/city.webp" | "/semantics-2027-hero-assets/static/images/hero/sky.webp" | "/semantics-2027-hero-assets/static/images/hero/towers/asinelli.webp" | "/semantics-2027-hero-assets/static/images/hero/towers/garisenda.webp" | "/semantics-2027-logo.svg" | string & {};
 	}
 }
