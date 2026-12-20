@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
   import * as THREE from 'three';
-  import TowerSlider from '$lib/TowerSlider.svelte';
+  import BolognaHero from '$lib/BolognaHero.svelte';
 
   let cityCanvas: HTMLCanvasElement;
   let heroSection: HTMLElement;
@@ -202,7 +202,7 @@
 </svelte:head>
 
 <main>
-  <TowerSlider />
+  <BolognaHero />
   <section class="hero" bind:this={heroSection}>
     <div class="hero-noise"></div>
     <header class="site-header">
