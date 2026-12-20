@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { base } from '$app/paths';
   import * as THREE from 'three';
   import { gsap } from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -187,8 +188,7 @@
     <div class="hero-noise"></div>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="SEMANTiCS 2027 home">
-        <span class="brand-mark">S<span>.</span></span>
-        <span class="brand-name">SEMANTiCS <b>2027</b></span>
+        <img class="brand-logo" src={`${base}/semantics-2027-logo.svg`} alt="SEMANTiCS Bologna 2027" />
       </a>
       <nav aria-label="Main navigation">
         <a href="#about">The conference</a>
@@ -302,7 +302,7 @@
   </section>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="#top"><span class="brand-mark">S<span>.</span></span><span class="brand-name">SEMANTiCS <b>2027</b></span></a>
+    <a class="brand footer-brand" href="#top"><img class="brand-logo" src={`${base}/semantics-2027-logo.svg`} alt="SEMANTiCS Bologna 2027" /></a>
     <span>23rd International Conference on Semantic Systems</span>
     <a href="#top">BACK TO TOP ↑</a>
     <small>© SEMANTiCS 2027 · BOLOGNA, ITALY</small>
