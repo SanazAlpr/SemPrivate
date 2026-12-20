@@ -44,6 +44,24 @@
   </div>
   <div class="hero-shade"></div>
 
+  <svg class="semantic-network" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+    <g class="network-links">
+      <path d="M75 170 190 105 310 165 430 90 555 145 690 75 835 145 945 85" />
+      <path d="M75 170 150 315 275 265 390 360 520 285 655 375 790 285 945 385" />
+      <path d="M190 105 150 315 M310 165 275 265 300 470 M430 90 390 360 510 505 M555 145 520 285 655 375 700 525 M690 75 790 285 835 145 M835 145 945 385 M75 170 45 430 M275 265 150 520 M790 285 900 535" />
+      <path d="M150 315 300 470 510 505 700 525 900 535 M390 360 655 375 945 385" />
+    </g>
+    <g class="network-nodes">
+      <circle cx="75" cy="170" r="3"/><circle cx="190" cy="105" r="2.5"/><circle cx="310" cy="165" r="3"/>
+      <circle cx="430" cy="90" r="2.5"/><circle cx="555" cy="145" r="3"/><circle cx="690" cy="75" r="2.5"/>
+      <circle cx="835" cy="145" r="3"/><circle cx="945" cy="85" r="2.5"/><circle cx="150" cy="315" r="3"/>
+      <circle cx="275" cy="265" r="2.5"/><circle cx="390" cy="360" r="3"/><circle cx="520" cy="285" r="2.5"/>
+      <circle cx="655" cy="375" r="3"/><circle cx="790" cy="285" r="2.5"/><circle cx="945" cy="385" r="3"/>
+      <circle cx="45" cy="430" r="2.5"/><circle cx="300" cy="470" r="3"/><circle cx="510" cy="505" r="2.5"/>
+      <circle cx="700" cy="525" r="3"/><circle cx="900" cy="535" r="2.5"/>
+    </g>
+  </svg>
+
   <header class="conference-brand">
     <a class="conference-logo" href="#top" aria-label="SEMANTiCS 2027 home">
       <img src="https://2027.semantics.cc/img/semantics-logo-white-blue-dark.png" alt="SEMANTiCS 2027" />
@@ -96,6 +114,12 @@
   .hero-artwork{position:absolute;inset:-2%;z-index:-3;overflow:hidden;transform:translate3d(var(--pointer-x),var(--pointer-y),0);transition:transform .18s ease-out}
   .hero-artwork img{width:100%;height:100%;object-fit:cover;object-position:center 53%;transform:scale(1.055);animation:skyline-drift 24s ease-in-out infinite alternate;will-change:transform}
   .hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(17,31,49,.68) 0%,rgba(17,31,49,.24) 36%,rgba(17,31,49,.02) 72%),linear-gradient(0deg,rgba(17,29,44,.68),transparent 25%,rgba(17,29,44,.12))}
+  .semantic-network{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none;opacity:.34;mix-blend-mode:screen}
+  .network-links{fill:none;stroke:#c8e5e9;stroke-width:1;stroke-opacity:.42;stroke-dasharray:3 8;animation:network-flow 32s linear infinite}
+  .network-nodes{fill:#e3f7f2;filter:drop-shadow(0 0 5px rgba(177,239,237,.9))}
+  .network-nodes circle{transform-box:fill-box;transform-origin:center;animation:node-breathe 4s ease-in-out infinite}
+  .network-nodes circle:nth-child(3n){animation-delay:-1.3s}
+  .network-nodes circle:nth-child(3n + 1){animation-delay:-2.6s}
   .conference-brand{position:absolute;top:0;left:6.2%;right:6.2%;height:106px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.28);z-index:5}
   .conference-logo{display:flex;align-items:center;max-width:290px}
   .conference-logo img{display:block;width:100%;max-height:70px;object-fit:contain;object-position:left center}
@@ -122,11 +146,13 @@
   .bottom-rule{width:42px;height:1px;background:#ffe0b6}
   .explore-hint{margin-left:auto;color:#fff0d9}
   .explore-hint b{font-size:14px;margin-left:8px}
+  @keyframes network-flow{to{stroke-dashoffset:-220}}
+  @keyframes node-breathe{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.45)}}
   @keyframes skyline-drift{from{transform:scale(1.055)}to{transform:scale(1.11)}}
   @keyframes marker-glow{0%,100%{opacity:.85;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
   @keyframes card-pop{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
   @keyframes copy-arrive{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
   @media(max-width:760px){.bologna-hero{height:820px;min-height:760px}.hero-artwork{inset:0}.hero-artwork img{object-position:53% center}.hero-shade{background:linear-gradient(90deg,rgba(17,31,49,.55),rgba(17,31,49,.08)),linear-gradient(0deg,rgba(17,29,44,.78),transparent 60%)}.conference-brand{left:6%;right:6%;height:82px}.conference-logo{max-width:190px}.conference-logo img{max-height:52px}.conference-date{max-width:130px;text-align:right;font-size:8px;line-height:1.6;letter-spacing:1px}.conference-copy{left:7%;right:7%;top:24%;max-width:440px}.conference-copy h1{font-size:clamp(50px,12vw,76px)}.conference-copy h2{font-size:21px}.conference-tagline{font-size:11px}.tower-marker{width:30px;height:30px}.tower-card{width:180px}.hero-bottomline{left:6%;right:6%;min-height:58px;gap:9px;font-size:7px;letter-spacing:.7px}.hero-bottomline>span:nth-child(3){display:none}.explore-hint{font-size:6px}}
   @media(max-width:420px){.bologna-hero{height:760px;min-height:740px}.conference-logo{max-width:155px}.conference-copy{top:22%}.conference-copy h2{font-size:19px}.hero-bottomline{font-size:6px}.explore-hint{letter-spacing:0}.tower-card{width:155px;padding:12px}.tower-card strong{font-size:15px}}
-  @media(prefers-reduced-motion:reduce){.hero-artwork{transform:none!important;transition:none}.hero-artwork img,.marker-pulse,.conference-copy,.tower-card{animation:none!important}.hero-artwork img{transform:none}}
+  @media(prefers-reduced-motion:reduce){.hero-artwork{transform:none!important;transition:none}.hero-artwork img,.marker-pulse,.conference-copy,.tower-card,.network-links,.network-nodes circle{animation:none!important}.hero-artwork img{transform:none}}
 </style>
