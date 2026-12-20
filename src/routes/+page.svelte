@@ -202,6 +202,7 @@
 </svelte:head>
 
 <main>
+  <TowerSlider />
   <section class="hero" bind:this={heroSection}>
     <div class="hero-noise"></div>
     <header class="site-header">
@@ -301,7 +302,6 @@
       <p class="venue-text">With its historic porticoes, vibrant university culture and spirit of discovery, Bologna is a fitting place to connect perspectives and imagine what comes next.</p>
       <a class="button button-dark" href="https://www.bolognawelcome.com/en" target="_blank" rel="noreferrer">Explore Bologna <span>↗</span></a>
     </div>
-    <TowerSlider />
   </section>
 
   <section class="updates section-wrap" id="updates">
