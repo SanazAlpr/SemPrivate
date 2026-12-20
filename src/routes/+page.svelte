@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
   import * as THREE from 'three';
+  import TowerSlider from '$lib/TowerSlider.svelte';
 
   let cityCanvas: HTMLCanvasElement;
   let heroSection: HTMLElement;
@@ -201,6 +202,7 @@
 </svelte:head>
 
 <main>
+  <TowerSlider />
   <section class="hero" bind:this={heroSection}>
     <div class="hero-noise"></div>
     <header class="site-header">
@@ -293,12 +295,7 @@
   </section>
 
   <section class="venue" id="venue">
-    <div class="venue-image">
-      <div class="venue-grid-lines"></div>
-      <div class="venue-stamp">A CITY<br />OF MANY<br /><em>STORIES.</em></div>
-      <div class="venue-caption">PORTICI · BOLOGNA</div>
-    </div>
-    <div class="venue-copy reveal">
+    <div class="venue-copy venue-intro reveal">
       <div class="section-kicker"><span>03</span> / THE HOST CITY</div>
       <p class="overline">Meet us in Emilia-Romagna</p>
       <h2>Rooted in history.<br /><em>Open to the future.</em></h2>
