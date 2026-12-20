@@ -37,11 +37,12 @@
 
   let activeIndex = 0;
   let progress = 0;
-  let paused = false;
+  let startedAt = Date.now();
 
   function goTo(index: number) {
     activeIndex = (index + slides.length) % slides.length;
     progress = 0;
+    startedAt = Date.now();
   }
 
   function next() {
@@ -56,12 +57,10 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) return;
 
-    const started = Date.now();
     const duration = 7200;
     const timer = window.setInterval(() => {
-      if (paused) return;
-      progress = Math.min(100, ((Date.now() - started) % duration) / duration * 100);
-      if (progress >= 99.5) next();
+      progress = Math.min(100, ((Date.now() - startedAt) / duration) * 100);
+      if (progress >= 100) next();
     }, 80);
 
     return () => window.clearInterval(timer);
