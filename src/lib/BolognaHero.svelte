@@ -93,8 +93,8 @@
 
 <style>
   .bologna-hero{position:relative;isolation:isolate;min-height:760px;height:min(100svh,980px);overflow:hidden;background:#1a2938;color:#fff7e9;--pointer-x:0px;--pointer-y:0px}
-  .hero-artwork{position:absolute;inset:-2%;z-index:-3;overflow:hidden}
-  .hero-artwork img{width:100%;height:100%;object-fit:cover;object-position:center 53%;transform:translate3d(calc(var(--pointer-x)*-.45),calc(var(--pointer-y)*-.45),0) scale(1.055);animation:skyline-drift 24s ease-in-out infinite alternate;will-change:transform}
+  .hero-artwork{position:absolute;inset:-2%;z-index:-3;overflow:hidden;transform:translate3d(var(--pointer-x),var(--pointer-y),0);transition:transform .18s ease-out}
+  .hero-artwork img{width:100%;height:100%;object-fit:cover;object-position:center 53%;transform:scale(1.055);animation:skyline-drift 24s ease-in-out infinite alternate;will-change:transform}
   .hero-shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(17,31,49,.68) 0%,rgba(17,31,49,.24) 36%,rgba(17,31,49,.02) 72%),linear-gradient(0deg,rgba(17,29,44,.68),transparent 25%,rgba(17,29,44,.12))}
   .conference-brand{position:absolute;top:0;left:6.2%;right:6.2%;height:106px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.28);z-index:5}
   .conference-logo{display:flex;align-items:center;max-width:290px}
@@ -122,11 +122,11 @@
   .bottom-rule{width:42px;height:1px;background:#ffe0b6}
   .explore-hint{margin-left:auto;color:#fff0d9}
   .explore-hint b{font-size:14px;margin-left:8px}
-  @keyframes skyline-drift{from{transform:translate3d(calc(var(--pointer-x)*-.45),calc(var(--pointer-y)*-.45),0) scale(1.055)}to{transform:translate3d(calc(var(--pointer-x)*-.45 - 7px),calc(var(--pointer-y)*-.45 + 4px),0) scale(1.11)}}
+  @keyframes skyline-drift{from{transform:scale(1.055)}to{transform:scale(1.11)}}
   @keyframes marker-glow{0%,100%{opacity:.85;transform:scale(.88)}50%{opacity:1;transform:scale(1.12)}}
   @keyframes card-pop{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
   @keyframes copy-arrive{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
   @media(max-width:760px){.bologna-hero{height:820px;min-height:760px}.hero-artwork{inset:0}.hero-artwork img{object-position:53% center}.hero-shade{background:linear-gradient(90deg,rgba(17,31,49,.55),rgba(17,31,49,.08)),linear-gradient(0deg,rgba(17,29,44,.78),transparent 60%)}.conference-brand{left:6%;right:6%;height:82px}.conference-logo{max-width:190px}.conference-logo img{max-height:52px}.conference-date{max-width:130px;text-align:right;font-size:8px;line-height:1.6;letter-spacing:1px}.conference-copy{left:7%;right:7%;top:24%;max-width:440px}.conference-copy h1{font-size:clamp(50px,12vw,76px)}.conference-copy h2{font-size:21px}.conference-tagline{font-size:11px}.tower-marker{width:30px;height:30px}.tower-card{width:180px}.hero-bottomline{left:6%;right:6%;min-height:58px;gap:9px;font-size:7px;letter-spacing:.7px}.hero-bottomline>span:nth-child(3){display:none}.explore-hint{font-size:6px}}
   @media(max-width:420px){.bologna-hero{height:760px;min-height:740px}.conference-logo{max-width:155px}.conference-copy{top:22%}.conference-copy h2{font-size:19px}.hero-bottomline{font-size:6px}.explore-hint{letter-spacing:0}.tower-card{width:155px;padding:12px}.tower-card strong{font-size:15px}}
-  @media(prefers-reduced-motion:reduce){.hero-artwork img,.marker-pulse,.conference-copy,.tower-card{animation:none!important}.hero-artwork img{transform:none}}
+  @media(prefers-reduced-motion:reduce){.hero-artwork{transform:none!important;transition:none}.hero-artwork img,.marker-pulse,.conference-copy,.tower-card{animation:none!important}.hero-artwork img{transform:none}}
 </style>
