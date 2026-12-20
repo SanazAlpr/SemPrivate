@@ -2,14 +2,23 @@
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
   import * as THREE from 'three';
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
   let cityCanvas: HTMLCanvasElement;
   let heroSection: HTMLElement;
 
   onMount(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    let cleanup = () => {};
+    let cancelled = false;
+
+    const initialize = async () => {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger')
+      ]);
+
+      if (cancelled) return;
+
+      gsap.registerPlugin(ScrollTrigger);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#172630');
@@ -161,7 +170,7 @@
       });
     }
 
-    return () => {
+      cleanup = () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointer);
@@ -174,6 +183,14 @@
           materials.forEach((material) => material.dispose());
         }
       });
+      };
+    };
+
+    void initialize();
+
+    return () => {
+      cancelled = true;
+      cleanup();
     };
   });
 </script>
